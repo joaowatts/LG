@@ -129,12 +129,19 @@ def parse_team_page(html: str) -> dict:
         raise RuntimeError("Estrutura do HLTV mudou: #matchesBox não encontrado.")
 
     upcoming, results = [], []
-    for h2 in box.find_all("h2"):
+    for h2 in box.select("h2.standard-headline"):
         title = h2.get_text(strip=True).lower()
-        table = h2.find_next("table")
-        # A tabela precisa ser desta seção: se não houver jogos futuros, o HLTV mostra
-        # só um texto e a próxima tabela já é a de resultados (bug de e-mails repetidos).
-        if table is None or table.find_previous("h2") is not h2:
+        # A tabela precisa ser desta seção. Sem jogos futuros, o HLTV mostra só um texto e a
+        # próxima tabela já é a de resultados. Outros <h2> (ex.: o pop-up "Sync to your
+        # calendar" dentro da seção de próximos jogos) são ignorados.
+        section = h2.find_parent(class_="profile-section")
+        if section is not None:
+            table = section.select_one("table.match-table")
+        else:
+            table = h2.find_next("table")
+            if table is not None and table.find_previous("h2", class_="standard-headline") is not h2:
+                table = None
+        if table is None:
             continue
         if title.startswith("upcoming matches"):
             upcoming = _parse_match_table(table)
