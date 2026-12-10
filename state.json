@@ -14,6 +14,9 @@
     },
     "9434": {
       "name": "RLG Tesla Cup 2026"
+    },
+    "9488": {
+      "name": "Digital Crusade DraculaN Season 8"
     }
   },
   "initialized": true,
@@ -147,5 +150,7 @@
       "time": 1795192200
     }
   },
-  "sent_log": {}
+  "sent_log": {
+    "ae9e89c5cf1e1299": 1796896893
+  }
 }
