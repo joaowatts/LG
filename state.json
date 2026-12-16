@@ -21,14 +21,6 @@
   },
   "initialized": true,
   "matches": {
-    "2397917": {
-      "result_sent": true,
-      "sent": [
-        1440,
-        60
-      ],
-      "time": 1790085600
-    },
     "2397919": {
       "result_sent": true,
       "sent": [
@@ -149,7 +141,7 @@
       "time": 1797335100
     },
     "2401166": {
-      "result_sent": false,
+      "result_sent": true,
       "sent": [
         1440
       ],
@@ -157,6 +149,7 @@
     }
   },
   "sent_log": {
+    "230bad58d36cdddf": 1797446283,
     "2a3f8e5e71980457": 1797017752,
     "2ef09a3d1dbc6d67": 1797354399,
     "5c032e85b7c6dcb3": 1797292434,
